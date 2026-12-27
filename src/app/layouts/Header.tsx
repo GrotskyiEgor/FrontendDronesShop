@@ -8,10 +8,10 @@ export function Header() {
         <p>Товари нашого магазину</p>
       </div>
       <nav className="navigation" aria-label="Основна навігація">
-        <Link to="/catalog">Каталог</Link>
+        {/* <Link to="/catalog">Каталог</Link> */}
+        {/* <Link to="/profile">Профіль</Link> */}
         <Link to="/login">Вхід</Link>
         <Link to="/register">Реєстрація</Link>
-        <Link to="/profile">Профіль</Link>
       </nav>
     </header>
   );

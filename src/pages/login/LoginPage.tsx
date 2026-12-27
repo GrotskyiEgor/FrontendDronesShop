@@ -6,7 +6,7 @@ export function LoginPage() {
     <section>
       <LoginForm />
       <p><Link to="/register">Створити обліковий запис</Link></p>
-      <p><Link to="/profile">Перейти до профілю</Link></p>
+      {/* <p><Link to="/profile">Перейти до профілю</Link></p> */}
     </section>
   );
 }

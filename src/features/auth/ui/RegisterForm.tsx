@@ -3,8 +3,10 @@ import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useRegisterMutation } from "../api/authApi";
 
 type RegisterValues = {
+  firstName: string;
   email: string;
   password: string;
+  confirmPassword: string;
 };
 
 export function RegisterForm() {
@@ -13,6 +15,7 @@ export function RegisterForm() {
     handleSubmit,
     reset,
     setError,
+    getValues,
     formState: { errors },
   } = useForm<RegisterValues>({ mode: "onChange" });
 
@@ -45,6 +48,17 @@ export function RegisterForm() {
     <form className="register-form" noValidate
       onSubmit={handleSubmit(onSubmit)}>
       <h2>Реєстрація</h2>
+      <input type="text" placeholder="Ім'я"
+        {...register("firstName", {
+          required: "Введіть ім'я",
+          maxLength: {
+            value: 100, message: "Максимум 100 символів",
+          },
+        })}
+      />
+      {errors.firstName && (
+        <p className="form-error">{errors.firstName.message}</p>
+      )}
       <input type="email" placeholder="Email"
         {...register("email", {
           required: "Введіть email",
@@ -73,6 +87,22 @@ export function RegisterForm() {
       />
       {errors.password && (
         <p className="form-error">{errors.password.message}</p>
+      )}
+      <input type="password" placeholder="Підтвердження пароля"
+        {...register("confirmPassword", {
+          required: "Введіть підтвердження пароля",
+          minLength: {
+            value: 8, message: "Мінімум 8 символів",
+          },
+          maxLength: {
+            value: 128, message: "Максимум 128 символів",
+          },
+          validate: (value) =>
+            value === getValues("password") || "Паролі не збігаються",
+        })}
+      />
+      {errors.confirmPassword && (
+        <p className="form-error">{errors.confirmPassword.message}</p>
       )}
       {errors.root && (
         <p className="form-error">{errors.root.message}</p>
