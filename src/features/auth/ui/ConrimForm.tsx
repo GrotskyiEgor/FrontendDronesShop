@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router";
 import type { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { useVerifyEmailMutation } from "../api/authApi";
 
@@ -14,20 +14,25 @@ export function ConfirmPage() {
   const isRequested = useRef(false);
 
   useEffect(() => {
-    if (!token) {
-      setErrorMessage("Токен підтвердження відсутній у посиланні.");
-      return;
-    }
+  console.log("1. ConfirmPage смонтирован, token:", token);
+  if (!token) {
+    setErrorMessage("Токен підтвердження відсутній у посиланні.");
+    return;
+  }
 
-    if (isRequested.current) return;
-    isRequested.current = true;
+  if (isRequested.current) return;
+  isRequested.current = true;
 
-    async function verify() {
-      try {
-        await confirmUser({ token: token! }).unwrap();
-        navigate("/", { replace: true });
-      } catch (error) {
+  async function verify() {
+    try {
+      console.log("2. Отправка запроса...");
+      await confirmUser({ token: token! }).unwrap();
+      console.log("3. Успех! Редирект...");
+      navigate("/", { replace: true });
+    } catch (error) {
+      console.error("Ошибка подтверждения:", error);
         const apiError = error as FetchBaseQueryError;
+        console.log(apiError)
         let message = "Не вдалося підтвердити пошту. Спробуйте ще раз.";
 
         if (apiError.status === 400 || apiError.status === 401) {

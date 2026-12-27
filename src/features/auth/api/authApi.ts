@@ -31,12 +31,13 @@ const authApi = baseApi.injectEndpoints({
       invalidatesTags: ["Me"],
     }),
     verifyEmail: builder.mutation<void, ConfirmRequest>({
-      query: (data) => ({
-        url: "/auth/verify-email",
-        method: "POST",
-        body: data,
-      })
+    query: (data) => ({
+      url: "/auth/verify-email",
+      method: "POST",
+      body: data,
     }),
+  }),
+    
   }),
 });
 
